@@ -1,0 +1,46 @@
+python:
+  coverage:
+    threshold: 85
+    paths:
+      - src/manim_voiceover
+    exclude:
+      - pattern: "docs/**"
+        reason: "Documentation source is not shipped runtime package code."
+      - pattern: "examples/**"
+        reason: "Example scenes are documentation/demo code, not production library code."
+  complexity:
+    max: 8
+  dry:
+    max_findings: 0
+    paths:
+      - src/manim_voiceover
+    exclude:
+      - pattern: "docs/**"
+        reason: "Documentation source is not production library code."
+      - pattern: "examples/**"
+        reason: "Example scenes are intentionally illustrative and may repeat setup code."
+    copied_blocks:
+      enabled: true
+      min_tokens: 100
+  mutation:
+    targets:
+      - src/manim_voiceover
+    exclude:
+      - pattern: "docs/**"
+        reason: "Documentation source is not production library code."
+      - pattern: "examples/**"
+        reason: "Example scenes are documentation/demo code."
+  dependency_boundaries:
+    - from: src/manim_voiceover/services
+      allow:
+        - src/manim_voiceover/_typing
+        - src/manim_voiceover/defaults
+        - src/manim_voiceover/helper
+        - src/manim_voiceover/modify_audio
+        - src/manim_voiceover/tracker
+    - from: src/manim_voiceover/translate
+      allow:
+        - src/manim_voiceover/defaults
+        - src/manim_voiceover/helper
+  typecheck:
+    demotions: []
